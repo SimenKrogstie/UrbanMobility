@@ -1,5 +1,8 @@
+import warnings
+
 import geopandas as gpd
 import folium
+from ..config import CARTO_API_KEY, CARTO_ATTR, CARTO_TILES, ESRI_ATTR, ESRI_TILES
 from ..spatial.crs import CRS
 
 
@@ -93,15 +96,30 @@ def mobility_map(
     if popup_cols is None:
         popup_cols = [name_col, choropleth_col]
 
+    # CARTO raster tiles require an API key; falls back to keyless Esri tiles
+    if CARTO_API_KEY:
+        tiles, tiles_attr, max_zoom = (
+            f"{CARTO_TILES}?key={CARTO_API_KEY}",
+            CARTO_ATTR,
+            20,
+        )
+    else:
+        warnings.warn(
+            "CARTO_API_KEY is not set (see .env.example); using Esri basemap instead.",
+            stacklevel=2,
+        )
+        tiles, tiles_attr, max_zoom = ESRI_TILES, ESRI_ATTR, 16
+
     # Creates the map
     center = gdf.geometry.union_all().centroid
     m = folium.Map(
         location=[center.y, center.x],
         zoom_start=12,
-        tiles="CartoDB positron",
+        tiles=tiles,
+        max_zoom=max_zoom,
         attr=(
             "© OpenStreetMap contributors (OSM) | "
-            "Tiles © CARTO DB | "
+            f"{tiles_attr} | "
             "Sykkelturer: © Oslo Bysykkel | "
             "Befolkningstall: © Oslo kommune / SSB"
         ),

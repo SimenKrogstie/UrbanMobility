@@ -15,6 +15,7 @@ dependencies = [
     "numpy>=2.5.1",
     "osmnx>=2.1.1",
     "pandas>=3.0.3",
+    "python-dotenv>=1.2.4",
 ]
 
 [build-system]
@@ -34,6 +35,7 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]
 
 [tool.ruff]
 line-length = 88
