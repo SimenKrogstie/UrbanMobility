@@ -1,8 +1,14 @@
 """Configuration for urbanmobility."""
 
+import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 PROJECT_ROOT = Path(__file__).parents[2].resolve()
+
+# Loads local secrets (e.g. CARTO_API_KEY) from the gitignored .env file
+load_dotenv(PROJECT_ROOT / ".env")
 
 DATA_DIR = PROJECT_ROOT / "data"
 
@@ -14,6 +20,16 @@ RAW_DATA = {
 # CRS constants
 DEFAULT_CRS = "EPSG:25833"
 CRS_WGS84 = "EPSG:4326"
+
+# Basemap constants
+CARTO_API_KEY = os.getenv("CARTO_API_KEY", "")
+CARTO_TILES = "https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png"
+CARTO_ATTR = "Tiles © CARTO"
+ESRI_TILES = (
+    "https://server.arcgisonline.com/ArcGIS/rest/services/"
+    "Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+)
+ESRI_ATTR = "Tiles © Esri, HERE, Garmin"
 
 # Buildings constants
 AREA_M2 = "area_m2"

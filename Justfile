@@ -44,8 +44,13 @@ ready:
     just test
 
 # Update virtual environment
+# uv marks .pth files hidden on macOS, which makes Python's site.py silently
+# skip them (breaks the editable install of this package) - unhide before and
+# after in case a re-sync happens mid-run too.
 sync:
+    -find -L .venv -name "*.pth" -exec chflags nohidden {} +
     uv sync
+    -find -L .venv -name "*.pth" -exec chflags nohidden {} +
 
 # Clean Python cache files
 clean:

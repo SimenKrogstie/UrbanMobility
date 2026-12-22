@@ -1,4 +1,4 @@
-# --- Python build artifacts ---
+# Python build artifacts
 *.egg-info/
 dist/
 build/
@@ -8,29 +8,27 @@ build/
 .coverage
 htmlcov/
 
-# --- Logs ---
+# Logs
 *.log
 logs/
 
-# --- Environment / secrets ---
-.venv/
+# Environment
+.venv
+.env
 venv/
 env/
-.env
-.env.*
-!.env.example
 
-# --- Jupyter / notebooks ---
+# Jupyter
 .ipynb_checkpoints/
 
-# --- Data (adjust depending on your project) ---
+# Data
 data/raw/
 data/processed/
 *.csv
 *.parquet
 *.feather
 
-# --- Model artifacts ---
+# Model artifacts
 models/
 *.pkl
 *.pickle
@@ -39,7 +37,7 @@ models/
 *.pt
 *.pth
 
-# --- Cache directories ---
+# Cache
 cache/
 .cache/
 __pycache__/
@@ -47,23 +45,23 @@ __pycache__/
 *$py.class
 .ruff_cache
 
-# --- OS files ---
+# OS files
 .DS_Store
 Thumbs.db
 
-# --- Editor / IDE ---
+# Editor
 .vscode/
 .idea/
 
-# --- Temporary files ---
+# Temporary files
 *.tmp
 *.temp
 *.swp
 *.swo
 *~
 
-# -- uv --
+# uv
 .uv/
 
-# -- Python packages --
+# Python packages
 dist/
