@@ -1,5 +1,7 @@
 """Fetch and transform raw building data"""
 
+from typing import cast
+
 import geopandas as gpd
 import osmnx as ox
 
@@ -77,11 +79,5 @@ def _filter_building_geometries(
         Buildings containing only Polygon/MultiPolygon geometries.
     """
 
-    return buildings[
-        buildings.geometry.type.isin(
-            [
-                "Polygon",
-                "MultiPolygon",
-            ]
-        )
-    ].copy()
+    mask = buildings.geometry.type.isin(["Polygon", "MultiPolygon"])
+    return cast(gpd.GeoDataFrame, buildings[mask].copy())

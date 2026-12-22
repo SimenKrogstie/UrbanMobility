@@ -264,7 +264,7 @@ def plot_timeprofile_directions(
 
         ax.plot(
             count.index,
-            count.values,
+            count.to_numpy(),
             marker="o",
             color=color,
             label=f"{start_district} -> {end_district}",

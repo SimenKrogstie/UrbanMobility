@@ -1,5 +1,7 @@
 """Calculate building indicators from building and district data."""
 
+from typing import cast
+
 import geopandas as gpd
 
 from .validation import validate_building_data
@@ -41,4 +43,4 @@ def calculate_building_indicators(
 
     districts = add_building_metrics(districts)
 
-    return districts.set_index(district_col)
+    return cast(gpd.GeoDataFrame, districts.set_index(district_col))

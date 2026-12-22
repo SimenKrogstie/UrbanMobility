@@ -1,8 +1,11 @@
 """Building visualization functions."""
 
+from typing import cast
+
 from matplotlib.figure import Figure
 import matplotlib.pyplot as plt
 import geopandas as gpd
+import pandas as pd
 
 from .validation import (
     validate_indicators,
@@ -24,7 +27,7 @@ def _resolve_building_types(
     available = gdf[type_col].value_counts().index
 
     types = (
-        list(available)
+        cast(list[str], list(available))
         if requested_types is None
         else [t for t in requested_types if t in available]
     )
@@ -139,7 +142,9 @@ def plot_building_types(
     validate_building_plot_data(buildings_gdf, district_col, type_col)
     validate_districts_exist(buildings_gdf, focus, district_col)
 
-    df = buildings_gdf[buildings_gdf[district_col].isin(focus)].copy()
+    df = cast(
+        gpd.GeoDataFrame, buildings_gdf[buildings_gdf[district_col].isin(focus)].copy()
+    )
     df[type_col] = df[type_col].fillna("unknown")
 
     types = _resolve_building_types(df, type_col, types)
@@ -152,7 +157,7 @@ def plot_building_types(
     for ax, district in zip(axes, focus):
         subset = groups.get_group(district)
         counts = (
-            subset[type_col]
+            cast(pd.Series, subset[type_col])
             .value_counts()
             .reindex(
                 types,

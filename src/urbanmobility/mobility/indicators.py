@@ -1,3 +1,5 @@
+from typing import cast
+
 import geopandas as gpd
 import pandas as pd
 
@@ -77,4 +79,4 @@ def calculate_mobility_indicators(
         [TRIPS_STARTED, TRIPS_ENDED]
     ].fillna(0)
 
-    return add_mobility_metrics(mobility, population_col)
+    return add_mobility_metrics(cast(gpd.GeoDataFrame, mobility), population_col)

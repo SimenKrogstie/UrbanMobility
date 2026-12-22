@@ -1,3 +1,5 @@
+from typing import cast
+
 import geopandas as gpd
 import pandas as pd
 from .crs import CRS
@@ -57,10 +59,12 @@ def add_trip_districts(
     start_gdf = CRS(start_gdf, str(districts_gdf.crs), name="start_gdf")
     end_gdf = CRS(end_gdf, str(districts_gdf.crs), name="end_gdf")
 
+    district_join = cast(gpd.GeoDataFrame, districts_gdf[[district_col, "geometry"]])
+
     # Spatial join for start points
     start_join = gpd.sjoin(
         start_gdf,
-        districts_gdf[[district_col, "geometry"]],
+        district_join,
         how="left",
         predicate="within",
     ).rename(columns={district_col: "start_district"})
@@ -68,7 +72,7 @@ def add_trip_districts(
     # Spatial join for end points
     end_join = gpd.sjoin(
         end_gdf,
-        districts_gdf[[district_col, "geometry"]],
+        district_join,
         how="left",
         predicate="within",
     ).rename(columns={district_col: "end_district"})
@@ -82,15 +86,17 @@ def add_trip_districts(
 
 
 def join_buildings_to_districts(
-    buildings,
-    districts,
-    district_col,
-):
-    district_join = districts[[district_col, "geometry"]]
+    buildings: gpd.GeoDataFrame,
+    districts: gpd.GeoDataFrame,
+    district_col: str,
+) -> gpd.GeoDataFrame:
+    district_join = cast(gpd.GeoDataFrame, districts[[district_col, "geometry"]])
 
-    return gpd.sjoin(
+    joined = gpd.sjoin(
         buildings,
         district_join,
         how="left",
         predicate="within",
     ).drop(columns=["index_right"])
+
+    return cast(gpd.GeoDataFrame, joined)

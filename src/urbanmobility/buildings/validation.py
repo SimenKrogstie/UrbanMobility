@@ -1,5 +1,7 @@
 """Check input assumptions"""
 
+from collections.abc import Sequence
+
 import geopandas as gpd
 import pandas as pd
 
@@ -80,7 +82,7 @@ def validate_building_data(
 
 def validate_indicators(
     gdf: gpd.GeoDataFrame,
-    indicators: list[str],
+    indicators: Sequence[str],
 ) -> None:
     """Validate required indicator columns."""
 
@@ -92,7 +94,7 @@ def validate_indicators(
 
 def validate_districts_exist(
     gdf: gpd.GeoDataFrame,
-    districts: list[str],
+    districts: Sequence[str],
     district_col: str,
 ) -> None:
     """Validate requested districts exist.

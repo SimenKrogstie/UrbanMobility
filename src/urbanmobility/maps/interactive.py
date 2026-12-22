@@ -1,4 +1,5 @@
 import warnings
+from typing import cast
 
 import geopandas as gpd
 import folium
@@ -177,7 +178,9 @@ def mobility_map(
         raise KeyError(f"Column {building_type_col!r} does not exist in buildings_gdf.")
 
     # Filters buildings to the selected districts
-    building = building[building[building_district_col].isin(focus)].copy()
+    building = cast(
+        gpd.GeoDataFrame, building[building[building_district_col].isin(focus)].copy()
+    )
 
     if len(building) == 0:
         raise ValueError("There are no buildings in the selected districts.")

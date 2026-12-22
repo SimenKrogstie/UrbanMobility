@@ -1,5 +1,7 @@
 """Pure numeric calculations for mobility indicators."""
 
+from typing import cast
+
 import geopandas as gpd
 import pandas as pd
 
@@ -28,8 +30,8 @@ def aggregate_trip_counts(
 ) -> tuple[pd.Series, pd.Series]:
     """Counts trips started and ended per district."""
 
-    started = trips_df.groupby(start_col).size().rename(TRIPS_STARTED)
-    ended = trips_df.groupby(end_col).size().rename(TRIPS_ENDED)
+    started = cast(pd.Series, trips_df.groupby(start_col).size()).rename(TRIPS_STARTED)
+    ended = cast(pd.Series, trips_df.groupby(end_col).size()).rename(TRIPS_ENDED)
 
     return started, ended
 
